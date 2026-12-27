@@ -1,0 +1,51 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>প্রশ্ন অ্যাডমিন</title>
+<style>body{font-family:sans-serif;max-width:640px;margin:auto;padding:12px}input,textarea,button{width:100%;box-sizing:border-box;padding:10px;margin:4px 0;font:inherit}.c{border:1px solid #888;border-radius:8px;padding:8px;margin:8px 0}</style></head><body>
+<h2>প্রশ্ন অ্যাডমিন</h2>
+<div id="login"><input id="em" type="email" placeholder="ইমেইল"><input id="pw" type="password" placeholder="পাসওয়ার্ড"><button id="in">লগইন</button></div>
+<div id="panel" hidden>
+<div id="form"></div><button id="save">প্রশ্ন সংরক্ষণ</button><button id="cancel">ফর্ম খালি করুন</button>
+<h3>একসাথে অনেক প্রশ্ন (JSON)</h3><textarea id="bulk" rows="6" placeholder='[["বিষয়","প্রশ্ন","সঠিক","ভুল১","ভুল২","ভুল৩","ব্যাখ্যা"]]'></textarea><button id="imp">সব যোগ করুন</button>
+<h3>আগের প্রশ্ন খুঁজুন</h3><input id="term" placeholder="প্রশ্ন বা উত্তরের অংশ লিখুন"><button id="find">খুঁজুন</button><div id="found"></div>
+<h3>সাম্প্রতিক ৫০টি</h3><div id="list"></div><button id="out">লগআউট</button></div>
+<p id="msg"></p>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:'AIzaSyDbfPN5Hy1ONRe49_O1dT4mH08vyJ5wg-g',authDomain:'chakri-prostuti-92c55.firebaseapp.com',projectId:'chakri-prostuti-92c55'}; // আপনার config বসান
+const $=id=>document.getElementById(id),K=['t','q','a','w1','w2','w3','e'],N=['বিষয় (যেমন BCS বাংলা, ব্যাংক গণিত)','প্রশ্ন','সঠিক উত্তর','ভুল উত্তর ১','ভুল উত্তর ২','ভুল উত্তর ৩','ব্যাখ্যা'];
+const say=m=>$('msg').textContent=m;
+$('form').innerHTML=K.map((k,i)=>`<input id="${k}" placeholder="${N[i]}">`).join('');
+let edit=null;
+if(!firebaseConfig.projectId){say('আগে ফাইলে firebaseConfig বসান।')}else{
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),col=firebase.firestore().collection('questions'),now=()=>firebase.firestore.FieldValue.serverTimestamp();
+const clear=()=>{edit=null;K.forEach(k=>$(k).value='')};
+const check=r=>Array.isArray(r)&&r.length===7&&r.slice(0,6).every(x=>String(x).trim())&&new Set(r.slice(2,6).map(x=>String(x).trim())).size===4;
+const data=r=>({...Object.fromEntries(K.map((k,i)=>[k,String(r[i]).trim()])),deleted:false,updatedAt:now()});
+const withIdx=(id,o)=>id.startsWith('base_')?{...o,idx:Number(id.slice(5))}:o;
+let base=null;
+const run=async f=>{try{say('অপেক্ষা করুন…');await f()}catch(e){say('হয়নি: '+e.message)}};
+async function list(){const s=await col.orderBy('updatedAt','desc').limit(50).get();$('list').textContent='';s.forEach(doc=>{const v=doc.data();if(v.deleted)return;const d=document.createElement('div');d.className='c';const p=document.createElement('p');p.textContent=v.t+' — '+v.q+' ('+v.a+')';d.append(p);
+ const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;d.append(b)};
+ btn('সম্পাদনা',()=>{edit=doc.id;K.forEach(k=>$(k).value=v[k]);scrollTo(0,0)});
+ btn('মুছুন',()=>{if(confirm('প্রশ্নটি মুছবেন?'))run(async()=>{await col.doc(doc.id).update({deleted:true,updatedAt:now()});await list();say('মুছে ফেলা হয়েছে।')})});
+ $('list').append(d)})}
+$('in').onclick=()=>run(async()=>{await auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value);say('')});
+$('out').onclick=()=>auth.signOut();$('cancel').onclick=clear;
+auth.onAuthStateChanged(u=>{$('login').hidden=!!u;$('panel').hidden=!u;if(u)run(async()=>{await list();say('')})});
+$('save').onclick=()=>run(async()=>{const r=K.map(k=>$(k).value);if(!check(r))throw Error('সব ঘর পূরণ করুন, চারটি উত্তর আলাদা হতে হবে।');const ref=edit?col.doc(edit):col.doc();await ref.set(withIdx(ref.id,data(r)));clear();await list();say('সংরক্ষিত হয়েছে।')});
+async function find(){const t=$('term').value.trim().toLowerCase();if(t.length<2)throw Error('অন্তত ২টি অক্ষর লিখুন।');
+ if(!base){const r=await fetch('questions.json');if(!r.ok)throw Error('questions.json পাওয়া যায়নি।');base=(await r.json()).questions}
+ $('found').textContent='';let n=0;for(let i=0;i<base.length&&n<30;i++){const q=base[i];if(!(q[1]+' '+q[2]).toLowerCase().includes(t))continue;n++;
+  const d=document.createElement('div');d.className='c';const p=document.createElement('p');p.textContent=q[0]+' — '+q[1]+' ('+q[2]+')';d.append(p);
+  const current=async()=>{const x=await col.doc('base_'+i).get();return x.exists?K.map(k=>x.data()[k]):q};
+  const btn=(label,f)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>run(f);d.append(b)};
+  btn('সম্পাদনা',async()=>{const r=await current();edit='base_'+i;K.forEach((k,j)=>$(k).value=r[j]);scrollTo(0,0);say('')});
+  btn('মুছুন',async()=>{if(!confirm('প্রশ্নটি মুছবেন?'))return say('');const r=await current();await col.doc('base_'+i).set({...data(r),deleted:true,idx:i});await list();say('মুছে ফেলা হয়েছে।')});
+  $('found').append(d)}
+ say(n?'প্রথম '+n+'টি ফলাফল (মূল লেখা দেখাচ্ছে)।':'কিছু পাওয়া যায়নি।')}
+$('find').onclick=()=>run(find);
+$('imp').onclick=()=>run(async()=>{const a=JSON.parse($('bulk').value);if(!Array.isArray(a)||!a.length||!a.every(check))throw Error('ফরম্যাট ঠিক নেই, কিছু যোগ হয়নি।');let n=0;for(const r of a){await col.doc().set(data(r));say(++n+' / '+a.length)}$('bulk').value='';await list();say(n+'টি যোগ হয়েছে।')});
+}
+</script></body></html>

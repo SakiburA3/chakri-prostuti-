@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff"><title>চাকরি প্রস্তুতি</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#14241d;--mute:#56665e;--line:#d8e2dc;--main:#0b6b4a;--bad:#b3261e;--soft:#eef6f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,"Noto Sans Bengali","Hind Siliguri",sans-serif}main{max-width:560px;margin:auto;padding:20px 16px 40px}h1{margin:0;font-size:1.7rem}h2{font-size:1.2rem;margin:14px 0 8px}p{color:var(--mute);margin:6px 0 14px}
+button,input,textarea{font:inherit;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:11px 14px;width:100%;margin:5px 0}button{cursor:pointer;text-align:left}button:disabled{opacity:.6}button.go{background:var(--main);color:#fff;border-color:var(--main);font-weight:700;text-align:center}.grid2,.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.actions{display:flex;flex-wrap:wrap}.actions button{flex:1;min-width:95px}.small{font-size:.9rem;padding:7px 10px}.o{display:flex;gap:12px;align-items:center}.o b{flex:none;width:30px;height:30px;border:2px solid var(--main);border-radius:50%;display:grid;place-items:center}.right{border-color:var(--main);background:var(--soft)}.right b{background:var(--main);color:#fff}.wrong{border-color:var(--bad)}.wrong b{background:var(--bad);color:#fff}.dots{display:flex;gap:5px;margin:8px 0}.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}.dots .y{background:var(--main)}.dots .n{background:var(--bad)}.dots .s{background:#d69b25}.card{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.tag{display:inline-block;background:var(--soft);padding:2px 9px;border-radius:20px;font-size:.85rem}.rv{border-left:4px solid var(--bad);padding-left:12px;margin:14px 0}.barrow{display:grid;grid-template-columns:65px 1fr 45px;gap:8px;align-items:center;margin:8px 0;font-size:.85rem}.bar{height:13px;background:#edf1ee;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--main)}textarea{min-height:120px;resize:vertical}.muted{color:var(--mute)}:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+body.dark{--bg:#101713;--card:#18231d;--ink:#edf5ef;--mute:#b2c1b7;--line:#34463b;--soft:#20372b;color-scheme:dark}body.dark button,body.dark input,body.dark textarea{background:#18231d;color:var(--ink);border-color:var(--line)}body.dark .bar{background:#2a392f}input[type=search]{width:100%}.hint{display:block;color:var(--mute)}
+#globalNav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;max-width:560px;margin:auto;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line)}#globalNav button{width:auto;margin:0;padding:7px 13px;font-size:15px}#globalNav span{font-size:13px;color:var(--mute)}a{color:var(--main);font-weight:650}label input{accent-color:var(--main)}
+/* Stronger visual hierarchy and accessible color grading */
+h1{color:#075b42;background:linear-gradient(90deg,#e1f5e9,#fff4d6);padding:12px 14px;border-left:6px solid #0b8a60;border-radius:10px;margin-bottom:12px}
+h2{color:#1457a6;border-bottom:2px solid #d7e8ff;padding-bottom:5px}
+.card{background:linear-gradient(145deg,#ffffff,#f2f8ff);border-color:#c9d9ef;box-shadow:0 2px 8px #183b5b12}
+.tag{background:#e3efff;color:#164b8b;font-weight:700}
+#adminpage{background:linear-gradient(100deg,#fff0c2,#ffe0e8);border:2px solid #d97706;color:#7c2d12;font-weight:800}
+#globalNav button{background:#0b6b4a;color:white;border-color:#0b6b4a;font-weight:800}
+button:not(.go){font-weight:650}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+body.dark h1{color:#baf3d5;background:linear-gradient(90deg,#183d2d,#3b321c)}body.dark h2{color:#9fc8ff;border-color:#355477}body.dark .card{background:linear-gradient(145deg,#18231d,#1d2b3d);border-color:#40566e}body.dark .tag{background:#243e60;color:#d5e8ff}body.dark #adminpage{background:linear-gradient(100deg,#493a19,#492534);color:#ffe6b3;border-color:#d69b25}
+
+/* Admin question lists stay compact and expandable */
+.admin-fold{padding:0;overflow:hidden}
+.admin-fold>summary{cursor:pointer;list-style:none;padding:14px 12px;font-weight:800;color:#124f83;background:#eaf3ff}
+.admin-fold>summary::-webkit-details-marker{display:none}
+.admin-fold>summary:after{content:'＋';float:right;color:#0b6b4a;font-size:1.2rem}
+.admin-fold[open]>summary:after{content:'−'}
+.admin-fold>summary small{display:block;font-size:.82rem;font-weight:500;color:#56665e}
+.admin-fold .fold-body{padding:10px 12px}
+#adminList,#builtList{max-height:360px;overflow-y:auto;overscroll-behavior:contain;padding:2px 5px 2px 0;border-top:1px solid var(--line)}
+#adminList .card,#builtList .card{margin:8px 0}
+body.dark .admin-fold>summary{background:#203b58;color:#d7eaff}
+
+/* polish */
+body{line-height:1.65}
+h1,body.dark h1{color:var(--ink);background:none;border:0;border-radius:0;padding:4px 0;font-size:1.6rem}
+h2,body.dark h2{color:var(--ink);border:0;padding:0;margin:24px 0 8px;font-size:1.1rem}
+.card,body.dark .card{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:16px;padding:16px}
+.tag,body.dark .tag{background:var(--soft);color:var(--main)}
+button{min-height:48px;border-radius:12px}button.go{margin:12px 0 8px}.small{min-height:40px}
+.grid2{gap:8px}.grid2 button{margin:0;text-align:center}
+.o{margin:8px 0}.o b{font-size:.9rem}
+body.dark{--main:#5fd0a4}body.dark button.go,body.dark .right b{background:#0b6b4a;color:#fff}
+@media(max-width:340px){.grid2{grid-template-columns:1fr}}
+@media print{button{display:none}}
+/* ===== চাকরি প্রস্তুতি: নতুন প্রফেশনাল কালার গ্রেডিং ===== */
+:root{
+ --bg:#f3f6fb;--card:#ffffff;--ink:#17243a;--mute:#62718a;--line:#dce4ef;
+ --main:#176b87;--bad:#c2414b;--soft:#e8f4f7;
+ --accent:#e4a63b;--navy:#172f52;--shadow:0 8px 24px rgba(23,47,82,.07);
+}
+body{background:radial-gradient(ellipse at 10% 0%,#e7f2fb 0,transparent 42%),var(--bg);color:var(--ink);font-size:16px}
+main{max-width:650px;padding:18px 16px 48px}
+h1{font-size:1.72rem!important;font-weight:850;letter-spacing:-.3px;color:#fff!important;
+ background:linear-gradient(120deg,#16385f 0%,#176b87 58%,#269a91 100%)!important;
+ border:0!important;border-radius:18px!important;padding:20px 18px!important;
+ margin:0 0 10px!important;box-shadow:0 10px 24px rgba(23,83,112,.18)}
+h2{font-weight:800;color:#1b4568!important;font-size:1.12rem!important;margin:24px 0 10px!important}
+p{line-height:1.7}
+.card{background:var(--card)!important;border:1px solid #dce7f1!important;border-radius:18px!important;
+ padding:16px!important;box-shadow:var(--shadow)!important}
+#app>.card:first-of-type{border-top:4px solid var(--accent)!important}
+.tag{background:#e8f3f8!important;color:#155a78!important;border:1px solid #d2e8f0;font-weight:750;padding:4px 10px}
+button,input,textarea{border-radius:13px!important;border:1px solid #d5e0ec!important;background:#fff;color:var(--ink);transition:transform .15s,box-shadow .15s,border-color .15s}
+button{font-weight:700!important;box-shadow:0 2px 5px rgba(25,55,85,.04)}
+button:not(:disabled):active{transform:scale(.985)}
+button:not(.go):hover{border-color:#77a9bd!important;box-shadow:0 4px 12px rgba(23,83,112,.09)}
+button.go{background:linear-gradient(115deg,#176b87,#168b82)!important;border:0!important;color:#fff!important;
+ box-shadow:0 7px 16px rgba(22,112,132,.2);font-weight:800!important}
+.grid2{gap:10px}
+.grid2 button{min-height:58px;text-align:left;padding:12px 13px!important;background:linear-gradient(145deg,#fff,#f4f8fc)!important}
+.actions{gap:8px}
+.o{min-height:58px!important;text-align:left;background:#fff!important;border:1.5px solid #dce5ee!important;padding:11px 13px!important}
+.o b{background:#e8f3f8;color:#176b87;border:0!important;width:34px;height:34px}
+.o.right{background:#e8f7ef!important;border-color:#26966c!important}
+.o.right b{background:#21885f!important;color:#fff!important}
+.o.wrong{background:#fff0f0!important;border-color:#cf5961!important}
+.o.wrong b{background:#c2414b!important;color:#fff!important}
+.bar{height:11px;background:#e8edf4!important;border-radius:20px}
+.bar i{background:linear-gradient(90deg,#176b87,#27a58f)!important;border-radius:20px}
+.dots i{border-radius:20px}
+#globalNav{background:rgba(243,246,251,.94)!important;backdrop-filter:blur(12px);border-color:#dce4ef}
+#globalNav button{background:#173e61!important;border:0!important;border-radius:10px!important}
+#adminpage{background:linear-gradient(120deg,#fff6e4,#fff0e8)!important;border:1px solid #edc98a!important;color:#81521b!important}
+.admin-fold>summary{background:#eaf3fa!important;color:#1b5275!important}
+a{color:#126b8a}
+input:focus,textarea:focus{border-color:#2385a1!important;box-shadow:0 0 0 3px rgba(35,133,161,.13);outline:0}
+:focus-visible{outline:3px solid #e4a63b!important;outline-offset:3px}
+body.dark{
+ --bg:#0e1725;--card:#172438;--ink:#eaf1fa;--mute:#aab8ca;--line:#304159;
+ --main:#65c4d1;--soft:#203b50;--shadow:0 8px 24px rgba(0,0,0,.18);
+ background:radial-gradient(ellipse at 10% 0%,#172e45 0,transparent 44%),var(--bg)!important;color:var(--ink)
+}
+body.dark h1{background:linear-gradient(120deg,#183456,#176b78 65%,#237f79)!important;color:#fff!important}
+body.dark h2{color:#a9d8e8!important}
+body.dark .card{background:var(--card)!important;border-color:#30445e!important}
+body.dark .tag{background:#203b50!important;color:#b8e5ed!important;border-color:#31586a}
+body.dark button,body.dark input,body.dark textarea{background:#1b2b41!important;color:var(--ink)!important;border-color:#3a4e67!important}
+body.dark button.go{background:linear-gradient(115deg,#176b87,#168b82)!important;color:#fff!important}
+body.dark .grid2 button{background:linear-gradient(145deg,#1b2b41,#20344c)!important}
+body.dark .o{background:#1b2b41!important}
+body.dark .o.right{background:#173c35!important;border-color:#318d70!important}
+body.dark .o.wrong{background:#452a36!important;border-color:#a84e5a!important}
+body.dark #globalNav{background:rgba(14,23,37,.94)!important;border-color:#304159}
+body.dark .admin-fold>summary{background:#203b50!important;color:#c4e5f1!important}
+body.dark #adminpage{background:linear-gradient(120deg,#47391f,#422d2b)!important;color:#ffe2ac!important;border-color:#86683b!important}
+@media(max-width:380px){main{padding:12px 11px 36px}h1{font-size:1.45rem!important;padding:17px 14px!important}.card{padding:13px!important}.grid2{gap:7px}.grid2 button{font-size:.92rem;padding:10px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+</style></head><body><nav id="globalNav" aria-label="প্রধান নেভিগেশন"><button id="globalHome" type="button">⌂ হোম</button><span>চাকরি প্রস্তুতি · অনলাইন ও অফলাইন প্রস্তুতি</span></nav><main id="app"></main><script>
+// [বিষয়, প্রশ্ন, সঠিক উত্তর, ভুল১, ভুল২, ভুল৩, ব্যাখ্যা]
+const Q=[];
+const app=document.getElementById('app'),bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const mix=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const seeded=c=>{let x=(c*2654435761)>>>0;return ()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fresh=()=>({due:{},seen:{},stat:{},streak:0,last:null,bookmarks:[],history:[],wrongCount:{},dailyTarget:10,notes:'',dark:false,negativeMark:0.25,examMinutesPerQuestion:1,profileName:'আমার স্কোর',friendScores:[],routineTasks:[],reminder:{enabled:false,time:'20:00',message:'আজকের পড়া ও ১০টি প্রশ্ন সম্পন্ন করুন।',lastSent:''}});
+let S=fresh();try{const old=JSON.parse(localStorage.getItem('din10')||'null');if(old&&typeof old==='object')S={...S,...old}}catch(e){}
+S.bookmarks=Array.isArray(S.bookmarks)?S.bookmarks:[];S.history=Array.isArray(S.history)?S.history:[];
+S.wrongCount=S.wrongCount&&typeof S.wrongCount==='object'?S.wrongCount:{};S.dailyTarget=Number(S.dailyTarget)||10;S.notes=typeof S.notes==='string'?S.notes:'';S.dark=!!S.dark;
+S.flashReview=S.flashReview&&typeof S.flashReview==='object'?S.flashReview:{};
+S.routine=S.routine&&typeof S.routine==='object'?S.routine:{};
+S.profileName=typeof S.profileName==='string'?S.profileName:'আমার স্কোর';S.friendScores=Array.isArray(S.friendScores)?S.friendScores:[];S.routineTasks=Array.isArray(S.routineTasks)?S.routineTasks:[];S.reminder=S.reminder&&typeof S.reminder==='object'?{enabled:false,time:'20:00',message:'আজকের পড়া ও ১০টি প্রশ্ন সম্পন্ন করুন।',lastSent:'',...S.reminder}:{enabled:false,time:'20:00',message:'আজকের পড়া ও ১০টি প্রশ্ন সম্পন্ন করুন।',lastSent:''};
+S.affairs=typeof S.affairs==='string'?S.affairs:'';
+S.typingBest=S.typingBest&&typeof S.typingBest==='object'?S.typingBest:{bn:0,en:0};
+S.customQuestions=Array.isArray(S.customQuestions)?S.customQuestions:[];
+S.disabledQuestions=Array.isArray(S.disabledQuestions)?S.disabledQuestions:[];
+S.adminPin=typeof S.adminPin==='string'?S.adminPin:'';
+S.liveNews=Array.isArray(S.liveNews)?S.liveNews:[];
+S.newsUpdated=Number(S.newsUpdated)||0;
+S.negativeMark=Number.isFinite(Number(S.negativeMark))?Math.max(0,Math.min(1,Number(S.negativeMark))):0.25;S.examMinutesPerQuestion=Math.max(0.25,Math.min(5,Number(S.examMinutesPerQuestion)||1));
+
+function applyTheme(){document.body.classList.toggle('dark',S.dark);document.querySelector('meta[name="theme-color"]').content=S.dark?'#111b17':'#fff'}applyTheme();document.getElementById('globalHome').onclick=()=>{if(R&&R.timer){clearInterval(R.timer);R=null}home();window.scrollTo(0,0)};
+const save=()=>{try{localStorage.setItem('din10',JSON.stringify(S))}catch(e){alert('স্টোরেজ পূর্ণ। ব্যাকআপ কোড কপি করে রাখুন।')}};
+window.addEventListener('online',()=>{const e=document.getElementById('netStatus');if(e)e.textContent='🟢 অনলাইন সংযুক্ত'});window.addEventListener('offline',()=>{const e=document.getElementById('netStatus');if(e)e.textContent='🟠 অফলাইন — সংরক্ষিত কনটেন্ট চালু'});
+let R=null;
+function home(){
+ const weak=Object.entries(S.stat).filter(([,v])=>v.t).sort((a,b)=>b[1].w/b[1].t-a[1].w/a[1].t)[0],due=Object.values(S.due).filter(x=>x<=Date.now()).length,studiedToday=S.history.filter(x=>x.date===today()).reduce((n,x)=>n+(x.total||0),0),dailyPct=Math.min(100,Math.round(studiedToday/Math.max(1,S.dailyTarget)*100));
+ app.innerHTML=`<h1>চাকরি প্রস্তুতি</h1><p>BCS ও ব্যাংক চাকরির প্রস্তুতি · অফলাইন কুইজ · ডেটা আপনার ডিভাইসে</p><div class="card"><b>আপনার অগ্রগতি</b><p>টানা দিন: ${bn([0,1].some(n=>{const d=new Date();d.setDate(d.getDate()-n);return S.last===[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')})?S.streak||0:0)} · দৈনিক লক্ষ্য: ${bn(S.dailyTarget)} · রিভিশন বাকি: ${bn(due)} · বুকমার্ক: ${bn(S.bookmarks.length)}</p><p>মোট অনুশীলন: ${bn(S.history.reduce((n,x)=>n+(x.total||0),0))}টি প্রশ্ন · ভুল প্রশ্ন: ${bn(Object.keys(S.wrongCount).filter(i=>S.wrongCount[i]>0&&!S.disabledQuestions.includes(Number(i))).length)}টি</p><p>আজকের লক্ষ্য: ${bn(studiedToday)} / ${bn(S.dailyTarget)} প্রশ্ন · ${bn(dailyPct)}%</p><div class="bar"><i style="width:${dailyPct}%"></i></div>${weak?`<span class="tag">আরও অনুশীলন করুন: ${esc(weak[0])}</span>`:''}<p id="netStatus" class="tag">${navigator.onLine?'🟢 অনলাইন সংযুক্ত':'🟠 অফলাইন — সংরক্ষিত কনটেন্ট চালু'}</p></div>
+ <button class="go" id="daily">অনুশীলন শুরু করুন · যত খুশি পড়ুন</button><div class="grid2"><button id="bcs">BCS মডেল টেস্ট</button><button id="bank">ব্যাংক মডেল টেস্ট</button></div><div class="grid2"><button id="model">সাধারণ মডেল টেস্ট · ৩০ প্রশ্ন</button><button id="revision">স্মার্ট রিভিশন · ${bn(due)}টি বাকি</button></div>
+ <div class="grid2"><button id="saved">♥ বুকমার্ক প্রশ্ন</button><button id="wrongbook">❌ ভুল প্রশ্নের খাতা</button><button id="history">📊 ফলাফলের ইতিহাস</button><button id="backup">💾 ব্যাকআপ / পুনরুদ্ধার</button><button id="reportinfo">⚑ রিপোর্ট সম্পর্কে</button><button id="searchpage">🔎 প্রশ্ন খুঁজুন</button><button id="notespage">📝 নিজের নোট / PDF</button><button id="settings">⚙️ লক্ষ্য ও থিম</button><button id="export">📄 ফলাফল PDF / CSV</button><button id="flashpage">🃏 ফ্ল্যাশকার্ড</button><button id="routinepage">📅 ব্যক্তিগত পড়ার রুটিন</button><button id="leaderboardpage">🏆 মেধাতালিকা ও বন্ধু চ্যালেঞ্জ</button><button id="reminderpage">🔔 পড়ার রিমাইন্ডার</button><button id="affairspage">📰 কারেন্ট অ্যাফেয়ার্স</button><button id="typingpage">⌨️ টাইপিং অনুশীলন</button><button id="fulltest">📝 পূর্ণাঙ্গ বিষয়ভিত্তিক টেস্ট</button></div>
+ <h2>বিষয় ধরে অনুশীলন</h2><div class="grid2">${[...new Set(Q.filter((q,i)=>!S.disabledQuestions.includes(i)).map(q=>q[0]))].map(t=>`<button data-topic="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+ <h2>বিষয়ভিত্তিক অগ্রগতি</h2>${Object.entries(S.stat).map(([k,v])=>{const p=v.t?Math.round(100*(v.t-v.w)/v.t):0;return `<div>${esc(k)} · ${bn(p)}% সঠিক<div class="bar"><i style="width:${p}%"></i></div></div>`}).join('')||'<p>এখনো কোনো ফলাফল নেই।</p>'}
+ <p class="muted">অগ্রগতি এই ডিভাইসে সংরক্ষিত। বন্ধুদের সঙ্গে চ্যালেঞ্জ ও স্থানীয় স্কোর দেখতে মেধাতালিকা খুলুন।</p>`;
+ document.getElementById('daily').onclick=()=>start('daily');document.getElementById('model').onclick=()=>start('model');
+ document.getElementById('bcs').onclick=()=>start('bcs');document.getElementById('bank').onclick=()=>start('bank');document.getElementById('revision').onclick=()=>start('revision');
+ document.getElementById('searchpage').onclick=searchPage;document.getElementById('notespage').onclick=notesPage;document.getElementById('settings').onclick=settingsPage;document.getElementById('export').onclick=exportPage;document.getElementById('saved').onclick=bookmarks;document.getElementById('wrongbook').onclick=wrongBookPage;document.getElementById('history').onclick=historyPage;document.getElementById('backup').onclick=backupPage;
+ document.getElementById('flashpage').onclick=flashPage;document.getElementById('routinepage').onclick=routinePage;document.getElementById('leaderboardpage').onclick=leaderboardPage;document.getElementById('reminderpage').onclick=reminderPage;
+ document.getElementById('affairspage').onclick=affairsPage;document.getElementById('typingpage').onclick=typingPage;document.getElementById('fulltest').onclick=fullTestPage;
+ document.getElementById('reportinfo').onclick=()=>alert('প্রতিটি প্রশ্নের নিচে ভুল প্রশ্ন রিপোর্ট বোতাম আছে। সেটি চাপলে রিপোর্টের লেখা কপি হবে।');
+ app.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>start('topic',b.dataset.topic));
+}
+/* প্রতিটি সেটে আগে না-আসা প্রশ্ন; সব শেষ হলে নতুন চক্র */
+function freshSet(mode,pool,size){S.served=S.served||{};let used=new Set(S.served[mode]||[]);const key=i=>{const t=String(Q[i][2]).trim().toLowerCase();let h=0;for(const c of t)h=(h*31+c.codePointAt(0))|0;return h},out=[],now=new Set(),shuffled=mix(pool),take=skip=>{for(const i of shuffled){if(out.length>=size)break;const k=key(i);if(now.has(k)||skip.has(k))continue;now.add(k);out.push(i)}};take(used);if(out.length<size){used=new Set();take(used)}now.forEach(k=>used.add(k));S.served[mode]=[...used];save();return mix(out)}
+function start(mode,topic=null,code=null){
+ let list=Q.map((q,i)=>i).filter(i=>!S.disabledQuestions.includes(i));
+ if(mode==='daily'){const due=list.filter(i=>S.due[i]&&S.due[i]<=Date.now()),fresh=list.filter(i=>!S.seen[i]);list=[...due,...mix(fresh),...mix(list.filter(i=>S.seen[i]&&!due.includes(i)))]}
+ else if(mode==='bcs')list=freshSet(mode,list.filter(i=>Q[i][0].startsWith('BCS ')),100);
+ else if(mode==='bank')list=freshSet(mode,list.filter(i=>Q[i][0].startsWith('ব্যাংক ')),100);
+ else if(mode==='model')list=freshSet(mode,list,30);
+ else if(mode==='revision')list=mix(list.filter(i=>S.due[i]&&S.due[i]<=Date.now()));
+ else if(mode==='wrong')list=mix(list.filter(i=>(S.wrongCount[i]||0)>0));
+ else if(mode==='topic'){const t=list.filter(i=>Q[i][0]===topic);list=[...mix(t.filter(i=>!S.seen[i])),...mix(t.filter(i=>S.seen[i]))]}
+ else if(mode==='bookmarks')list=mix([...S.bookmarks].filter(i=>!S.disabledQuestions.includes(i)));
+ else if(mode==='challenge')list=mix(list,seeded(code)).slice(0,30);
+ if(!list.length){alert(mode==='revision'?'এখন কোনো রিভিশন বাকি নেই।':'এই তালিকায় প্রশ্ন নেই।');return}
+ R={mode,list,n:0,answers:Array(list.length).fill(null),options:[],code:code||Math.floor(1000+Math.random()*9000),endAt:['model','bcs','bank'].includes(mode)?Date.now()+list.length*S.examMinutesPerQuestion*60000:null};
+ if(['model','bcs','bank'].includes(mode))R.timer=setInterval(()=>{if(!R)return;const el=document.getElementById('timer');if(el)el.textContent=clock();if(Date.now()>=R.endAt)finish()},500);
+ show();
+}
+const clock=()=>{const s=Math.max(0,Math.ceil((R.endAt-Date.now())/1000));return `সময় বাকি ${bn(Math.floor(s/60))}:${bn(String(s%60).padStart(2,'0'))}`};
+function dots(){return R.list.length>100?'':`<div class="dots">${R.list.map((_,i)=>`<i class="${R.answers[i]===true?'y':R.answers[i]===false?'n':R.answers[i]==='skip'?'s':''}"></i>`).join('')}</div>`}
+function show(){
+ const idx=R.list[R.n],q=Q[idx],opts=R.options[R.n]||(R.options[R.n]=mix(q.slice(2,6)));R.picked=R.picked||[];
+ app.innerHTML=`${dots()}<div class="actions"><span class="tag">${esc(q[0])}</span><span class="tag">প্রশ্ন ${bn(R.n+1)}/${bn(R.list.length)}</span>${['model','bcs','bank'].includes(R.mode)?'<span class="tag" id="timer"></span>':''}</div><h2>${esc(q[1])}</h2>
+ ${opts.map((v,k)=>`<button class="o" data-answer="${k}"><b>${'কখগঘ'[k]}</b><span>${esc(v)}</span></button>`).join('')}<div id="feedback"></div>
+ <div class="actions"><button class="small" id="prev" ${R.n===0?'disabled':''}>← আগের</button><button class="small" id="skip">স্কিপ</button><button class="small" id="next">${R.n===R.list.length-1?'ফলাফল':'পরের →'}</button></div>
+ <div class="actions"><button class="small" id="quit">✓ এখানেই শেষ করুন</button><button class="small" id="bookmark">${S.bookmarks.includes(idx)?'♥ সেভ করা আছে':'♡ বুকমার্ক'}</button><button class="small" id="report">⚑ ভুল প্রশ্ন রিপোর্ট</button></div>`;
+ if(['model','bcs','bank'].includes(R.mode))document.getElementById('timer').textContent=clock();
+ app.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>answer(Number(b.dataset.answer)));
+ document.getElementById('prev').onclick=()=>{if(R.n>0){R.n--;show()}};
+ document.getElementById('skip').onclick=()=>{if(R.answers[R.n]===null)R.answers[R.n]='skip';moveNext()};
+ document.getElementById('next').onclick=()=>{if(R.n===R.list.length-1)finish();else moveNext()};
+ document.getElementById('bookmark').onclick=()=>{const at=S.bookmarks.indexOf(idx);if(at>=0)S.bookmarks.splice(at,1);else S.bookmarks.push(idx);save();show()};
+ document.getElementById('report').onclick=()=>reportQuestion(idx);
+ document.getElementById('quit').onclick=()=>{if(!['model','bcs','bank','challenge'].includes(R.mode)){R.list=R.list.slice(0,R.n+1);R.answers=R.answers.slice(0,R.n+1)}finish()};
+ lockPicked();
+}
+function answer(k){R.picked=R.picked||[];R.picked[R.n]=k;
+ const idx=R.list[R.n],q=Q[idx],chosen=R.options[R.n][k],ok=chosen===q[2];R.answers[R.n]=ok;S.seen[idx]=1;save();
+ const bs=[...app.querySelectorAll('[data-answer]')];bs.forEach((b,j)=>{b.disabled=true;if(R.options[R.n][j]===q[2])b.classList.add('right')});if(!ok)bs[k].classList.add('wrong');
+ document.getElementById('feedback').innerHTML=`<div class="card"><b>${ok?'সঠিক উত্তর!':'সঠিক হয়নি।'}</b><p>সঠিক উত্তর: ${esc(q[2])}</p><p>${esc(q[6])}</p></div>`;
+}
+function lockPicked(){const k=R.picked&&R.picked[R.n];if(k!==undefined)answer(k)}
+function moveNext(){if(R.n<R.list.length-1){R.n++;show()}else finish()}
+function finish(){
+ if(!R)return;clearInterval(R.timer);
+ const total=R.list.length,answered=R.answers.filter(x=>x===true||x===false).length,correct=R.answers.filter(x=>x===true).length,wrong=R.answers.filter(x=>x===false).length,skip=total-answered,negative=['model','bcs','bank'].includes(R.mode)?wrong*S.negativeMark:0,net=correct-negative,percent=answered?Math.round(correct/answered*100):0,now=today();
+ S.history.push({date:now,score:correct,net,total,answered,wrong,skip,percent,mode:R.mode});S.history=S.history.slice(-300);
+ S.lastResult={date:now,score:correct,net,total,percent,mode:R.mode,code:R.code};
+ R.list.forEach((idx,k)=>{const a=R.answers[k];if(a===true||a===false){S.seen[idx]=1;const q=Q[idx],st=S.stat[q[0]]||{t:0,w:0};st.t++;if(a===false){st.w++;S.wrongCount[idx]=(S.wrongCount[idx]||0)+1;S.due[idx]=Date.now()+[1,3,7][Math.min(2,S.wrongCount[idx]-1)]*86400000}else{delete S.due[idx];S.wrongCount[idx]=0}S.stat[q[0]]=st}});
+ if(S.last!==now){const d=new Date();d.setDate(d.getDate()-1);const yesterday=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');S.streak=S.last===yesterday?(S.streak||0)+1:1;S.last=now}save();
+ const missed=R.list.map((idx,k)=>({idx,k})).filter(x=>R.answers[x.k]!==true),code=R.code;
+ app.innerHTML=`<h1>ফলাফল</h1><div class="card"><h2>${bn(correct)} / ${bn(total)}</h2><p>সঠিক: ${bn(correct)} · ভুল: ${bn(wrong)} · স্কিপ: ${bn(skip)}</p><p>নেগেটিভ মার্কিং: −${bn(negative.toFixed(2))} · নেট স্কোর: ${bn(net.toFixed(2))}</p><p>উত্তর দেওয়া প্রশ্নে সঠিকতার হার: ${bn(percent)}%</p></div>
+ <button class="go" id="share">বন্ধুর জন্য চ্যালেঞ্জ কোড কপি</button><p id="copied"></p><button id="home">প্রথম পাতায় ফিরুন</button><h2>ভুল ও স্কিপ করা প্রশ্ন</h2>${missed.map(x=>`<div class="rv"><b>${esc(Q[x.idx][1])}</b><p>সঠিক উত্তর: ${esc(Q[x.idx][2])}। ${esc(Q[x.idx][6])}</p></div>`).join('')||'<p>চমৎকার! কোনো ভুল বা স্কিপ নেই।</p>'}`;
+ document.getElementById('home').onclick=home;document.getElementById('share').onclick=async()=>{if(R.mode!=='challenge'){alert('আগে এই কোডের প্রশ্নগুলো নিজে খেলুন, তারপর পাঠান।');start('challenge',null,code);return}const msg=`চাকরি প্রস্তুতি কুইজে আমার স্কোর ${bn(correct)}/${bn(total)}। চ্যালেঞ্জ কোড: ${code}`;try{await navigator.clipboard.writeText(msg);document.getElementById('copied').textContent='চ্যালেঞ্জ মেসেজ কপি হয়েছে।'}catch(e){document.getElementById('copied').textContent=msg}};
+}
+function bookmarks(){
+ app.innerHTML=`<h1>♥ বুকমার্ক প্রশ্ন</h1><p>পরে অনুশীলনের জন্য সেভ করা প্রশ্ন।</p>${S.bookmarks.filter(i=>!S.disabledQuestions.includes(i)).map(i=>`<div class="card"><span class="tag">${esc(Q[i][0])}</span><p>${esc(Q[i][1])}</p><button data-remove="${i}">বুকমার্ক সরান</button></div>`).join('')||'<p>এখনো কোনো প্রশ্ন সেভ করা হয়নি।</p>'}<button class="go" id="practice" ${S.bookmarks.some(i=>!S.disabledQuestions.includes(i))?'':'disabled'}>বুকমার্ক অনুশীলন শুরু</button><button id="home">ফিরে যান</button>`;
+ app.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{S.bookmarks=S.bookmarks.filter(i=>i!==Number(b.dataset.remove));save();bookmarks()});document.getElementById('practice').onclick=()=>start('bookmarks');document.getElementById('home').onclick=home;
+}
+function wrongBookPage(){
+ const missed=Q.map((q,i)=>({q,i,count:S.wrongCount[i]||0})).filter(x=>x.count>0&&!S.disabledQuestions.includes(x.i)).sort((a,b)=>b.count-a.count);
+ app.innerHTML=`<h1>❌ ভুল প্রশ্নের খাতা</h1><p>যেসব প্রশ্নে ভুল হয়েছে সেগুলো এখানে জমা থাকবে। আবার অনুশীলন করলে ভুলের সংখ্যা ও রিভিশন সূচি আপডেট হবে।</p><div class="card"><b>মোট ভুল প্রশ্ন: ${bn(missed.length)}</b><button class="go" id="practiceWrong" ${missed.length?'':'disabled'}>সব ভুল প্রশ্ন দিয়ে পরীক্ষা</button><button id="clearWrong">ভুলের তালিকা রিসেট</button></div>${missed.map(x=>`<div class="card"><span class="tag">${esc(x.q[0])} · ${bn(x.count)} বার ভুল</span><b>${esc(x.q[1])}</b><p>সঠিক উত্তর: ${esc(x.q[2])}</p><small>${esc(x.q[6])}</small></div>`).join('')||'<p>এখনো ভুল প্রশ্ন নেই। নিয়মিত অনুশীলন চালিয়ে যান!</p>'}<button id="home">হোমে ফিরুন</button>`;
+ document.getElementById('practiceWrong').onclick=()=>start('wrong');document.getElementById('clearWrong').onclick=()=>{if(confirm('ভুল প্রশ্নের হিসাব মুছবেন? এতে প্রশ্ন বা ফলাফলের ইতিহাস মুছবে না।')){S.wrongCount={};S.due={};save();wrongBookPage()}};document.getElementById('home').onclick=home;
+}
+function historyPage(){
+ const days=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}
+ const sums=days.map(day=>{const a=S.history.filter(x=>x.date===day),t=a.reduce((n,x)=>n+x.total,0),c=a.reduce((n,x)=>n+x.score,0);return {day,t,p:t?Math.round(c/t*100):0}});
+ app.innerHTML=`<h1>📊 ফলাফলের ইতিহাস</h1><p>গত ৩০ দিনের দৈনিক সঠিক উত্তরের হার।</p><div class="card">${sums.map(x=>`<div class="barrow"><span>${x.day.slice(5)}</span><div class="bar"><i style="width:${x.p}%"></i></div><span>${x.t?bn(x.p)+'%':'—'}</span></div>`).join('')}</div><p>মোট কুইজ: ${bn(S.history.length)} · প্রশ্ন: ${bn(S.history.reduce((n,x)=>n+x.total,0))}</p><div class="card">${S.history.slice().reverse().slice(0,30).map(x=>`<p>${x.date} · ${esc(x.mode)} · ${bn(x.score)}/${bn(x.total)} (ভুল ${bn(x.wrong)}, স্কিপ ${bn(x.skip)})</p>`).join('')||'এখনো কোনো ফলাফল নেই।'}</div><button id="home">ফিরে যান</button>`;
+ document.getElementById('home').onclick=home;
+}
+function backupPage(){
+ app.innerHTML=`<h1>💾 ব্যাকআপ ও পুনরুদ্ধার</h1><p>কোড কপি করে নিরাপদ স্থানে রাখুন। অন্য ডিভাইসে একই কোড পেস্ট করে অগ্রগতি ফিরিয়ে আনুন।</p><button class="go" id="make">ব্যাকআপ কোড তৈরি ও কপি</button><button id="downloadBackup">ব্যাকআপ JSON ফাইল ডাউনলোড</button><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন<input id="backupFile" type="file" accept=".json,application/json"></label><textarea id="backupcode" placeholder="ব্যাকআপ কোড এখানে দেখাবে অথবা পেস্ট করুন"></textarea><button id="restore">কোড থেকে অগ্রগতি ফিরিয়ে আনুন</button><p class="muted">পুনরুদ্ধার করলে বর্তমান অগ্রগতি ব্যাকআপের তথ্য দিয়ে প্রতিস্থাপিত হবে।</p><button id="home">ফিরে যান</button><div id="status"></div>`;
+ document.getElementById('make').onclick=async()=>{const data={app:'dine10',version:3,state:S},code=btoa(unescape(encodeURIComponent(JSON.stringify(data))));document.getElementById('backupcode').value=code;try{await navigator.clipboard.writeText(code);document.getElementById('status').textContent='ব্যাকআপ কোড কপি হয়েছে।'}catch(e){document.getElementById('status').textContent='কোড তৈরি হয়েছে; বক্স থেকে কপি করুন।'}};
+ document.getElementById('downloadBackup').onclick=()=>{const blob=new Blob([JSON.stringify({app:'dine10',version:3,state:S},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dine10-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};document.getElementById('backupFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{document.getElementById('backupcode').value=String(r.result||'');document.getElementById('status').textContent='ফাইল লোড হয়েছে। এখন পুনরুদ্ধার চাপুন।'};r.readAsText(f)};
+ document.getElementById('restore').onclick=()=>{try{let raw=document.getElementById('backupcode').value.trim(),d;try{d=JSON.parse(raw)}catch(_){d=JSON.parse(decodeURIComponent(escape(atob(raw))))}if(d.app!=='dine10'||!d.state||!Array.isArray(d.state.history)||!Array.isArray(d.state.bookmarks))throw Error();if(!confirm('বর্তমান অগ্রগতি প্রতিস্থাপন করে ব্যাকআপ ফিরিয়ে আনবেন?'))return;S={...fresh(),...d.state};save();alert('ব্যাকআপ ফিরিয়ে আনা হয়েছে। অ্যাপ রিফ্রেশ হচ্ছে।');location.reload()}catch(e){document.getElementById('status').textContent='কোডটি সঠিক নয় বা অসম্পূর্ণ।'}};
+ document.getElementById('home').onclick=home;
+}
+
+function searchPage(){app.innerHTML=`<h1>🔎 প্রশ্ন খুঁজুন</h1><p>প্রশ্ন, উত্তর, ব্যাখ্যা বা বিষয় দিয়ে খুঁজুন।</p><input id="qsearch" type="search" placeholder="যেমন: সন্ধি, percentage, স্বাধীনতা"><div id="results"></div><button id="home">ফিরে যান</button>`;
+ const render=()=>{const term=document.getElementById('qsearch').value.trim().toLowerCase(),hits=Q.map((q,i)=>({q,i})).filter(x=>!S.disabledQuestions.includes(x.i)&&(!term||x.q.join(' ').toLowerCase().includes(term)));document.getElementById('results').innerHTML=hits.slice(0,60).map(x=>`<div class="card"><span class="tag">${esc(x.q[0])}</span><b>${esc(x.q[1])}</b><p>উত্তর: ${esc(x.q[2])}</p><small>${esc(x.q[6])}</small><button data-save="${x.i}">${S.bookmarks.includes(x.i)?'♥ সেভ করা':'♡ বুকমার্ক'}</button></div>`).join('')||'<p>কোনো প্রশ্ন মেলেনি।</p>';document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.save),at=S.bookmarks.indexOf(i);if(at<0)S.bookmarks.push(i);else S.bookmarks.splice(at,1);save();render()})};document.getElementById('qsearch').oninput=render;document.getElementById('home').onclick=home;render()}
+function notesPage(){app.innerHTML=`<h1>📝 নিজের নোট</h1><p>নোট এই ডিভাইসে থাকবে। PDF করতে প্রিন্ট ডায়ালগে Save as PDF নির্বাচন করুন।</p><textarea id="notes" placeholder="নিজের সূত্র ও নোট লিখুন...">${esc(S.notes)}</textarea><button class="go" id="saveNotes">নোট সংরক্ষণ</button><button id="printNotes">PDF হিসেবে সংরক্ষণ / প্রিন্ট</button><button id="home">ফিরে যান</button><p id="noteStatus"></p>`;document.getElementById('saveNotes').onclick=()=>{S.notes=document.getElementById('notes').value;save();document.getElementById('noteStatus').textContent='নোট সংরক্ষিত হয়েছে।'};document.getElementById('printNotes').onclick=()=>{S.notes=document.getElementById('notes').value;save();const w=window.open('','_blank');if(!w){alert('পপ-আপ অনুমতি দিন।');return}w.document.write('<meta charset="utf-8"><title>আমার নোট</title><h1>আমার পড়ার নোট</h1><pre style="white-space:pre-wrap;font:16px/1.8 sans-serif">'+esc(S.notes)+'</pre>');w.document.close();w.print()};document.getElementById('home').onclick=home}
+function settingsPage(){app.innerHTML=`<h1>⚙️ লক্ষ্য ও পরীক্ষা সেটিং</h1><p>দৈনিক প্রশ্নের লক্ষ্য</p><input id="target" type="number" min="1" max="200" value="${S.dailyTarget}"><p>প্রতি প্রশ্নে পরীক্ষার সময় (মিনিট)</p><input id="examMinutes" type="number" min="0.25" max="5" step="0.25" value="${S.examMinutesPerQuestion}"><p>ভুল উত্তরে নম্বর কর্তন</p><input id="negativeMark" type="number" min="0" max="1" step="0.05" value="${S.negativeMark}"><label><input id="dark" type="checkbox" style="width:auto" ${S.dark?'checked':''}> ডার্ক মোড</label><button class="go" id="saveSettings">সংরক্ষণ</button><button id="home">ফিরে যান</button>`;document.getElementById('saveSettings').onclick=()=>{S.dailyTarget=Math.max(1,Math.min(200,Number(document.getElementById('target').value)||10));S.examMinutesPerQuestion=Math.max(.25,Math.min(5,Number(document.getElementById('examMinutes').value)||1));S.negativeMark=Math.max(0,Math.min(1,Number(document.getElementById('negativeMark').value)||0));S.dark=document.getElementById('dark').checked;save();applyTheme();home()};document.getElementById('home').onclick=home}
+function exportPage(){app.innerHTML=`<h1>📄 ফলাফল রপ্তানি</h1><p>প্রিন্ট করে PDF হিসেবে সংরক্ষণ করুন অথবা CSV ডাউনলোড করুন।</p><button class="go" id="pdf">ফলাফল PDF / প্রিন্ট</button><button id="csv">CSV ডাউনলোড</button><button id="home">ফিরে যান</button>`;document.getElementById('pdf').onclick=()=>{const w=window.open('','_blank');if(!w){alert('পপ-আপ অনুমতি দিন।');return}w.document.write('<meta charset="utf-8"><title>চাকরি প্রস্তুতি — ফলাফল</title><h1>চাকরি প্রস্তুতি — ফলাফলের ইতিহাস</h1><table border="1" cellpadding="6"><tr><th>তারিখ</th><th>পরীক্ষা</th><th>সঠিক</th><th>মোট</th><th>ভুল</th><th>স্কিপ</th><th>নেট স্কোর</th></tr>'+S.history.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.mode)}</td><td>${x.score}</td><td>${x.total}</td><td>${x.wrong}</td><td>${x.skip}</td><td>${x.net??x.score}</td></tr>`).join('')+'</table>');w.document.close();w.print()};document.getElementById('csv').onclick=()=>{const rows=[['date','mode','correct','total','wrong','skip','net_score'],...S.history.map(x=>[x.date,x.mode,x.score,x.total,x.wrong,x.skip,x.net??x.score])],csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='chakri-prostuti-results.csv';a.click();URL.revokeObjectURL(a.href)};document.getElementById('home').onclick=home}
+
+function reportQuestion(i){
+ const q=Q[i],msg=`ভুল প্রশ্ন রিপোর্ট\nঅ্যাপ: চাকরি প্রস্তুতি\nবিষয়: ${q[0]}\nপ্রশ্ন: ${q[1]}\nপ্রদর্শিত সঠিক উত্তর: ${q[2]}\nব্যাখ্যা: ${q[6]}\nসমস্যা: অনুগ্রহ করে প্রশ্ন/উত্তর যাচাই করুন।`;
+ navigator.clipboard?.writeText(msg).then(()=>alert('রিপোর্টের লেখা কপি হয়েছে। পেস্ট করে পাঠান।')).catch(()=>prompt('রিপোর্টের লেখা কপি করুন:',msg))||prompt('রিপোর্টের লেখা কপি করুন:',msg);
+}
+
+
+// Local-only admin. A PIN in a standalone HTML file is a convenience lock, not server-grade security.
+function adminGate(){
+ if(!S.adminPin){app.innerHTML=`<h1>🛠️ অ্যাডমিন সেটআপ</h1><p>প্রথমবার একটি PIN নির্ধারণ করুন। এটি শুধু এই ডিভাইসের লোকাল অ্যাপে ব্যবহৃত হবে; অনলাইন নিরাপত্তা নয়।</p><input id="newPin" type="password" inputmode="numeric" placeholder="কমপক্ষে ৪ সংখ্যার PIN"><button class="go" id="setPin">PIN সেট করুন</button><button id="home">হোমে ফিরুন</button>`;document.getElementById('setPin').onclick=()=>{const v=document.getElementById('newPin').value.trim();if(v.length<4){alert('কমপক্ষে ৪ অক্ষরের PIN দিন।');return}S.adminPin=v;save();adminPanel()};document.getElementById('home').onclick=home;return}
+ app.innerHTML=`<h1>অ্যাডমিন প্রবেশ</h1><input id="pin" type="password" inputmode="numeric" placeholder="অ্যাডমিন PIN"><button class="go" id="enter">প্রবেশ করুন</button><button id="resetAdminPin">PIN ভুলে গেছেন? নতুন PIN সেট করুন</button><button id="home">হোমে ফিরুন</button>`;document.getElementById('resetAdminPin').onclick=()=>{if(confirm('লোকাল অ্যাডমিন PIN রিসেট করবেন? প্রশ্ন ও ফলাফল মুছবে না।')){S.adminPin='';save();adminGate()}};document.getElementById('enter').onclick=()=>{if(document.getElementById('pin').value===S.adminPin)adminPanel();else alert('PIN সঠিক নয়।')};document.getElementById('home').onclick=home;
+}
+function parseQuestionCSV(text){text=String(text||'').replace(/^\uFEFF/,'');const rows=[];let row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){cell+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(v=>v.trim()))rows.push(row);if(rows.length&&/বিষয়|বিষয়|subject/i.test(rows[0].join(' ')))rows.shift();return rows.map(r=>r.slice(0,7).map(v=>v.trim()))}
+function adminPanel(){
+ const customStart=Q.length-S.customQuestions.length;
+ app.innerHTML=`<h1>🛠️ অ্যাডমিন প্যানেল</h1><p>প্রশ্ন যোগ, সম্পাদনা, মুছে ফেলা/নিষ্ক্রিয় এবং ডেটা ব্যাকআপ করুন। প্রশ্ন মুছলেও পুরোনো ফলাফল ও বুকমার্কের সূচক অক্ষত থাকবে।</p>
+ <div class="card"><h2>নতুন প্রশ্ন / প্রশ্ন সম্পাদনা</h2><input id="aqTopic" placeholder="বিষয় / বিভাগ (যেমন BCS বাংলা, ব্যাংক গণিত)"><textarea id="aqQuestion" placeholder="প্রশ্ন লিখুন"></textarea><input id="aqCorrect" placeholder="সঠিক উত্তর"><input id="aqWrong1" placeholder="ভুল উত্তর ১"><input id="aqWrong2" placeholder="ভুল উত্তর ২"><input id="aqWrong3" placeholder="ভুল উত্তর ৩"><textarea id="aqExplain" placeholder="ব্যাখ্যা"></textarea><button class="go" id="saveQuestion">প্রশ্ন যোগ করুন</button><button id="cancelEdit" style="display:none">সম্পাদনা বাতিল</button><p id="adminStatus"></p></div>
+ <div class="card"><h2>📥 একসঙ্গে অনেক প্রশ্ন যোগ</h2><p><b>JSON ফরম্যাট:</b> প্রতিটি প্রশ্নের জন্য ৭টি ঘর—বিষয়, প্রশ্ন, সঠিক উত্তর, ভুল উত্তর ১, ভুল উত্তর ২, ভুল উত্তর ৩, ব্যাখ্যা। নিচের উদাহরণের মতো অ্যারে পেস্ট করুন।</p><textarea id="bulkQuestions" rows="7" placeholder='[["BCS বাংলা","প্রশ্ন লিখুন","সঠিক উত্তর","ভুল ১","ভুল ২","ভুল ৩","ব্যাখ্যা"],["ব্যাংক গণিত","আরেকটি প্রশ্ন","উত্তর","ভুল ১","ভুল ২","ভুল ৩","ব্যাখ্যা"]]'></textarea><div class="actions"><button class="go" id="importBulk">JSON / CSV থেকে যোগ</button><button id="exportQuestions">সব প্রশ্ন CSV ডাউনলোড</button></div><label>CSV ফাইল বেছে নিন<input type="file" id="questionCsvFile" accept=".csv,text/csv"></label><p class="hint">CSV কলামের ক্রম: বিষয়, প্রশ্ন, সঠিক উত্তর, ভুল ১, ভুল ২, ভুল ৩, ব্যাখ্যা। UTF-8 CSV ব্যবহার করুন।</p><p id="bulkStatus" aria-live="polite"></p></div>
+ <details class="card admin-fold"><summary>📚 নিজস্ব প্রশ্ন ব্যবস্থাপনা — ${bn(S.customQuestions.length)}টি প্রশ্ন <small>(তালিকা খুলতে চাপ দিন)</small></summary><div class="fold-body"><input id="adminSearch" type="search" placeholder="নিজস্ব প্রশ্ন খুঁজুন"><div class="actions"><button id="selectAllCustom">সব নিজস্ব প্রশ্ন নির্বাচন</button><button class="go" id="disableSelected">নির্বাচিতগুলো বাদ / আবার চালু</button></div><p class="hint">তালিকাটি আলাদা স্ক্রল বক্সে দেখাবে, তাই পুরো পেজ লম্বা হবে না।</p><div id="adminList"></div></div></details>
+ <details class="card admin-fold"><summary>🗂️ মূল প্রশ্ন সক্রিয় / নিষ্ক্রিয় <small>(তালিকা খুলতে চাপ দিন)</small></summary><div class="fold-body"><p>মূল প্রশ্ন স্থায়ীভাবে মুছে না দিয়ে নিষ্ক্রিয় করলে আগের ফলাফল ও বুকমার্কের রেফারেন্স নষ্ট হবে না।</p><input id="builtSearch" type="search" placeholder="মূল প্রশ্ন খুঁজুন"><div id="builtList"></div></div></details>
+ <div class="card"><h2>অ্যাডমিন সেটিং</h2><button id="changePin">PIN পরিবর্তন</button><button id="backupAdmin">সম্পূর্ণ ডেটা ব্যাকআপ</button><button id="home">হোমে ফিরুন</button></div>`;
+ let editAt=null;
+ const clearForm=()=>{['aqTopic','aqQuestion','aqCorrect','aqWrong1','aqWrong2','aqWrong3','aqExplain'].forEach(id=>document.getElementById(id).value='');editAt=null;document.getElementById('saveQuestion').textContent='প্রশ্ন যোগ করুন';document.getElementById('cancelEdit').style.display='none'};
+ const fields=()=>[document.getElementById('aqTopic').value.trim(),document.getElementById('aqQuestion').value.trim(),document.getElementById('aqCorrect').value.trim(),document.getElementById('aqWrong1').value.trim(),document.getElementById('aqWrong2').value.trim(),document.getElementById('aqWrong3').value.trim(),document.getElementById('aqExplain').value.trim()];
+ const renderCustom=()=>{const term=document.getElementById('adminSearch').value.toLowerCase();document.getElementById('adminList').innerHTML=S.customQuestions.map((q,i)=>({q,i,absolute:customStart+i})).filter(x=>x.q.join(' ').toLowerCase().includes(term)).map(({q,i})=>`<div class="card"><label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" class="customPick" value="${i}" style="width:auto;margin-top:7px"><span><span class="tag">${esc(q[0])}</span> ${S.disabledQuestions.includes(customStart+i)?'<span class="tag">নিষ্ক্রিয়</span>':''}<b>${esc(q[1])}</b></span></label><p>সঠিক উত্তর: ${esc(q[2])}</p><div class="actions"><button data-edit="${i}">সম্পাদনা</button><button data-del="${i}">${S.disabledQuestions.includes(customStart+i)?'আবার সক্রিয়':'নিষ্ক্রিয় করুন'}</button></div></div>`).join('')||'<p>নিজস্ব প্রশ্ন নেই।</p>';
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.edit),q=S.customQuestions[i];['aqTopic','aqQuestion','aqCorrect','aqWrong1','aqWrong2','aqWrong3','aqExplain'].forEach((id,k)=>document.getElementById(id).value=q[k]||'');editAt=i;document.getElementById('saveQuestion').textContent='পরিবর্তন সংরক্ষণ';document.getElementById('cancelEdit').style.display='block';window.scrollTo(0,0)});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.del),absolute=customStart+i;if(S.disabledQuestions.includes(absolute))S.disabledQuestions=S.disabledQuestions.filter(x=>x!==absolute);else S.disabledQuestions.push(absolute);save();renderCustom();renderBuilt()})};
+ const renderBuilt=()=>{const term=document.getElementById('builtSearch').value.toLowerCase();document.getElementById('builtList').innerHTML=Q.slice(0,customStart).map((q,i)=>({q,i})).filter(x=>x.q.join(' ').toLowerCase().includes(term)).slice(0,50).map(({q,i})=>`<div class="card"><b>${esc(q[1])}</b><p><span class="tag">${esc(q[0])}</span> ${S.disabledQuestions.includes(i)?'<span class="tag">নিষ্ক্রিয়</span>':''}</p><button data-toggle="${i}">${S.disabledQuestions.includes(i)?'আবার সক্রিয় করুন':'নিষ্ক্রিয় করুন'}</button></div>`).join('')||'<p>কোনো প্রশ্ন পাওয়া যায়নি।</p>';document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.toggle);S.disabledQuestions=S.disabledQuestions.includes(i)?S.disabledQuestions.filter(x=>x!==i):[...S.disabledQuestions,i];save();renderBuilt()})};
+ document.getElementById('saveQuestion').onclick=()=>{const q=fields();if(q.some((x,i)=>i<6&&!x)){alert('বিষয়, প্রশ্ন, সঠিক উত্তর ও তিনটি বিকল্প পূরণ করুন।');return}if(q.slice(2,6).some(x=>x===q[2])===false){alert('চারটি উত্তর বিকল্পের মধ্যে সঠিক উত্তরটি থাকতে হবে।');return}if(editAt===null){S.customQuestions.push(q);Q.push(q)}else{S.customQuestions[editAt]=q;Q[customStart+editAt]=q}save();clearForm();document.getElementById('adminStatus').textContent='প্রশ্ন সংরক্ষিত হয়েছে।';renderCustom();renderBuilt()};
+ document.getElementById('cancelEdit').onclick=clearForm;document.getElementById('adminSearch').oninput=renderCustom;document.getElementById('builtSearch').oninput=renderBuilt;
+ const importRows=rows=>{if(!Array.isArray(rows)||!rows.length){alert('প্রশ্নের তালিকা খালি বা ভুল ফরম্যাট।');return}const valid=rows.filter(q=>Array.isArray(q)&&q.length>=6&&q.slice(0,6).every(v=>String(v??'').trim())&&q.slice(2,6).some(v=>String(v).trim()===String(q[2]).trim())).map(q=>{const a=q.slice(0,7).map(v=>String(v??'').trim());while(a.length<7)a.push('');return a});if(!valid.length){alert('একটিও বৈধ প্রশ্ন পাওয়া যায়নি। ৭টি কলাম সঠিক ক্রমে দিন।');return}S.customQuestions.push(...valid);Q.push(...valid);save();document.getElementById('bulkQuestions').value='';document.getElementById('bulkStatus').textContent=bn(valid.length)+'টি প্রশ্ন যোগ হয়েছে।'+(valid.length<rows.length?' '+bn(rows.length-valid.length)+'টি ভুল ফরম্যাটের কারণে বাদ গেছে।':'');renderCustom();renderBuilt()};
+ document.getElementById('importBulk').onclick=()=>{const raw=document.getElementById('bulkQuestions').value.trim();let rows;try{rows=JSON.parse(raw)}catch(e){rows=parseQuestionCSV(raw)}importRows(rows)};
+ document.getElementById('questionCsvFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importRows(parseQuestionCSV(String(r.result||'')));r.readAsText(f,'UTF-8')};
+ document.getElementById('exportQuestions').onclick=()=>{const csv=[['বিষয়','প্রশ্ন','সঠিক উত্তর','ভুল ১','ভুল ২','ভুল ৩','ব্যাখ্যা'],...Q.map(q=>q.slice(0,7))].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='chakri-prostuti-questions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ document.getElementById('selectAllCustom').onclick=()=>{document.querySelectorAll('.customPick').forEach(c=>c.checked=true)};
+ document.getElementById('disableSelected').onclick=()=>{const picks=[...document.querySelectorAll('.customPick:checked')].map(c=>Number(c.value));if(!picks.length){alert('আগে প্রশ্ন নির্বাচন করুন।');return}if(!confirm('নির্বাচিত প্রশ্নগুলোর অবস্থা বদলাবেন? সক্রিয় থাকলে বাদ যাবে, নিষ্ক্রিয় থাকলে আবার চালু হবে।'))return;const base=Q.length-S.customQuestions.length;picks.forEach(i=>{const absolute=base+i;S.disabledQuestions=S.disabledQuestions.includes(absolute)?S.disabledQuestions.filter(x=>x!==absolute):[...S.disabledQuestions,absolute]});save();renderCustom();renderBuilt()};
+ document.getElementById('changePin').onclick=()=>{const old=prompt('বর্তমান PIN দিন');if(old!==S.adminPin){alert('PIN সঠিক নয়।');return}const n=prompt('নতুন PIN (কমপক্ষে ৪ অক্ষর)');if(n&&n.length>=4){S.adminPin=n;save();alert('PIN পরিবর্তন হয়েছে।')}};
+ document.getElementById('backupAdmin').onclick=()=>backupPage();document.getElementById('home').onclick=home;renderCustom();renderBuilt();
+}
+async function liveNewsPage(){
+ const saved=S.liveNews||[];
+ app.innerHTML=`<h1>📰 লাইভ কারেন্ট অ্যাফেয়ার্স</h1><p>ইন্টারনেট থাকলে RSS সংবাদ ফিড আনার চেষ্টা হবে। অফলাইনে সর্বশেষ সংরক্ষিত খবর, প্রশ্ন, নোট ও পরীক্ষার ফলাফল দেখা যাবে। ফিড/প্রক্সি বন্ধ থাকলে সংরক্ষিত খবর ও অফিসিয়াল লিংক দেখাবে। খবরের প্রকাশক ও তারিখ যাচাই করে পড়ুন।</p><button class="go" id="refreshNews">↻ এখনই খবর আপডেট করুন</button><p id="newsStatus">${S.newsUpdated?'সর্বশেষ আপডেট: '+new Date(S.newsUpdated).toLocaleString('bn-BD'):'এখনো খবর লোড হয়নি'}</p><div id="newsList">${renderNews(saved)}</div>
+ <div class="card"><b>অফিসিয়াল চাকরির বিজ্ঞপ্তি</b><p><a href="https://bpsc.gov.bd/pages/notification-circulars" target="_blank" rel="noopener">BPSC নোটিশ ও বিজ্ঞপ্তি</a></p><p><a href="https://erecruitment.bb.org.bd/" target="_blank" rel="noopener">বাংলাদেশ ব্যাংক e-Recruitment</a></p><p><a href="https://alljobs.teletalk.com.bd/" target="_blank" rel="noopener">Teletalk All Jobs</a></p><p><a href="https://bangladesh.gov.bd/site/view/job_category" target="_blank" rel="noopener">জাতীয় তথ্য বাতায়ন — চাকরি</a></p></div>
+ <button id="home">হোমে ফিরুন</button>`;
+ document.getElementById('refreshNews').onclick=refreshLiveNews;document.getElementById('home').onclick=home;
+}
+function renderNews(items){return items.length?items.slice(0,30).map(x=>`<div class="card"><b><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a></b><p>${esc(x.source||'সংবাদ')} · ${esc(x.date||'')}</p></div>`).join(''):'<p>এখনো কোনো খবর ক্যাশে নেই। “এখনই খবর আপডেট করুন” চাপুন।</p>'}
+async function refreshLiveNews(){const status=document.getElementById('newsStatus'),list=document.getElementById('newsList'),btn=document.getElementById('refreshNews');if(!status||!list)return;btn.disabled=true;status.textContent='খবর আনা হচ্ছে…';
+ const feeds=[
+  'https://news.google.com/rss/search?q=Bangladesh+current+affairs+OR+Bangladesh+news&hl=bn&gl=BD&ceid=BD:bn',
+  'https://news.google.com/rss/search?q=Bangladesh+job+circular+OR+BPSC+OR+Bangladesh+Bank+recruitment&hl=en&gl=BD&ceid=BD:en'
+ ];
+ try{const all=[];for(const feed of feeds){const api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed);const res=await fetch(api,{cache:'no-store'});if(!res.ok)throw Error('feed error');const data=await res.json();if(data.status!=='ok')throw Error(data.message||'feed error');for(const x of (data.items||[])){all.push({title:x.title||'শিরোনাম নেই',link:x.link||'#',date:x.pubDate?new Date(x.pubDate).toLocaleString('bn-BD'):'',source:data.feed?.title||'Google News'})}}
+ const unique=[...new Map(all.filter(x=>x.link!=='#').map(x=>[x.link,x])).values()].sort((a,b)=>new Date(b.date)-new Date(a.date));if(!unique.length)throw Error('খবর পাওয়া যায়নি');S.liveNews=unique.slice(0,40);S.newsUpdated=Date.now();save();list.innerHTML=renderNews(S.liveNews);status.textContent='সর্বশেষ আপডেট: '+new Date(S.newsUpdated).toLocaleString('bn-BD')+' · '+bn(S.liveNews.length)+'টি খবর';
+ }catch(e){status.textContent='লাইভ ফিড এই মুহূর্তে পাওয়া যাচ্ছে না। ইন্টারনেট/ফিড-সার্ভিস পরীক্ষা করুন। সংরক্ষিত খবর দেখানো হচ্ছে।';list.innerHTML=renderNews(S.liveNews)}finally{btn.disabled=false}}
+
+function fullTestPage(){
+ app.innerHTML=`<h1>📝 পূর্ণাঙ্গ মডেল টেস্ট</h1><p>BCS ও ব্যাংকের প্রশ্ন আলাদা সেটে পরীক্ষা হবে। BCS ও ব্যাংক টেস্টে ১০০টি এবং সাধারণ টেস্টে ৩০টি প্রশ্ন থাকবে।</p>
+ <div class="card"><b>BCS প্রিলিমিনারি সেট</b><p>${bn(Q.filter(q=>q[0].startsWith('BCS ')).length)}টি উপলভ্য প্রশ্ন · প্রতি প্রশ্নে ${bn(S.examMinutesPerQuestion)} মিনিট · ভুল উত্তরে ${bn(S.negativeMark)} নম্বর কর্তন</p><button class="go" id="startBcs">BCS ১০০ প্রশ্নের টেস্ট শুরু</button></div>
+ <div class="card"><b>ব্যাংক নিয়োগ সেট</b><p>${bn(Q.filter(q=>q[0].startsWith('ব্যাংক ')).length)}টি উপলভ্য প্রশ্ন · প্রতি প্রশ্নে ${bn(S.examMinutesPerQuestion)} মিনিট · ভুল উত্তরে ${bn(S.negativeMark)} নম্বর কর্তন</p><button class="go" id="startBank">ব্যাংক ১০০ প্রশ্নের টেস্ট শুরু</button></div>
+ <div class="card"><b>সাধারণ মডেল টেস্ট</b><p>৩০টি মিশ্র প্রশ্ন · ${bn(30*S.examMinutesPerQuestion)} মিনিট · ভুলে ${bn(S.negativeMark)} নম্বর কর্তন</p><button id="startMix">মিশ্র টেস্ট শুরু</button></div><button id="home">ফিরে যান</button>`;
+ document.getElementById('startBcs').onclick=()=>start('bcs');document.getElementById('startBank').onclick=()=>start('bank');document.getElementById('startMix').onclick=()=>start('model');document.getElementById('home').onclick=home;
+}
+const FLASH_PROMPTS=[
+ ['বাংলাদেশের সংবিধান কার্যকর হয় কবে?','১৬ ডিসেম্বর ১৯৭২'],
+ ['জাতিসংঘ প্রতিষ্ঠিত হয় কবে?','২৪ অক্টোবর ১৯৪৫'],
+ ['সার্কের সদর দপ্তর কোথায়?','কাঠমান্ডু, নেপাল'],
+ ['বাংলাদেশের জাতীয় সংসদের সাধারণ আসন কত?','৩০০টি'],
+ ['ভিটামিন C-এর অভাবে কোন রোগ হয়?','স্কার্ভি'],
+ ['মানবদেহের বৃহত্তম গ্রন্থি কোনটি?','যকৃৎ'],
+ ['সরল সুদের সূত্র কী?','মূলধন × হার × সময় ÷ ১০০'],
+ ['বর্গের ক্ষেত্রফলের সূত্র কী?','বাহু × বাহু'],
+ ['“Prudent” শব্দের অর্থ কী?','Wise / বিচক্ষণ'],
+ ['“Good at” কোন ক্ষেত্রে ব্যবহৃত হয়?','কোনো বিষয়ে দক্ষতা বোঝাতে'],
+ ['বাংলাদেশের মুদ্রার নাম কী?','টাকা'],
+ ['বাংলাদেশ ব্যাংক কী?','বাংলাদেশের কেন্দ্রীয় ব্যাংক']
+];
+function flashPage(){
+ let deck=FLASH_PROMPTS.map((x,i)=>({id:'f'+i,front:x[0],back:x[1]}));
+ const due=deck.filter(x=>!S.flashReview[x.id]||S.flashReview[x.id].due<=Date.now());
+ let ix=0,flipped=false,showing=due.length?due:deck;
+ const draw=()=>{const c=showing[ix];flipped=false;app.innerHTML=`<h1>🃏 ফ্ল্যাশকার্ড ও স্মার্ট রিভিশন</h1><p>আজ রিভিশন বাকি: ${bn(due.length)} · কার্ড ${bn(ix+1)} / ${bn(showing.length)}</p><div class="card" id="flip" style="min-height:150px;display:grid;place-items:center;text-align:center"><h2>${esc(c.front)}</h2><p class="muted">উত্তর দেখতে কার্ডে চাপ দিন</p></div><div class="grid2"><button id="miss">✕ আবার পড়ব</button><button id="known">✓ মনে আছে</button></div><button id="home">ফিরে যান</button>`;document.getElementById('flip').onclick=()=>{if(!flipped){document.getElementById('flip').innerHTML=`<h2>${esc(c.back)}</h2>`;flipped=true}};document.getElementById('miss').onclick=()=>rate(false);document.getElementById('known').onclick=()=>rate(true);document.getElementById('home').onclick=home};
+ const rate=known=>{const c=showing[ix],days=known?7:1;S.flashReview[c.id]={due:Date.now()+days*86400000,last:Date.now(),known};save();if(ix<showing.length-1){ix++;draw()}else{app.innerHTML=`<h1>রিভিশন শেষ 🎉</h1><p>আজকের কার্ডগুলো সম্পন্ন হয়েছে। ${bn(showing.length)}টি কার্ড পর্যালোচনা করেছেন।</p><button class="go" id="again">আবার দেখুন</button><button id="home">ফিরে যান</button>`;document.getElementById('again').onclick=()=>{ix=0;showing=deck;draw()};document.getElementById('home').onclick=home}};
+ if(!showing.length)showing=deck;draw();
+}
+function routinePage(){
+ const todayKey=today(),defaults=[['07:00','সকাল','৩০ মিনিট: বাংলা ব্যাকরণ ও সাহিত্য'],['13:00','দুপুর','৩০ মিনিট: গণিত ও মানসিক দক্ষতা'],['18:00','সন্ধ্যা','৩০ মিনিট: ইংরেজি ও সাধারণ জ্ঞান'],['21:00','রাত','১০টি MCQ + ভুল প্রশ্ন রিভিশন']];
+ if(S.routine.date!==todayKey){S.routine={...S.routine,date:todayKey,done:[]};save()}
+ if(!S.routineTasks.length)S.routineTasks=defaults;
+ const tasks=S.routineTasks;
+ app.innerHTML=`<h1>📅 ব্যক্তিগত পড়ার রুটিন</h1><p>সময় ও কাজ নিজের মতো বদলান। প্রতিদিনের সম্পন্নের হিসাব এই ডিভাইসে থাকবে।</p><div class="card">${tasks.map((t,i)=>`<div class="card"><label style="display:flex;gap:9px;align-items:center"><input type="checkbox" data-task="${i}" style="width:auto" ${S.routine.done.includes(i)?'checked':''}><b>${esc(t[1]||'পড়ার কাজ')}</b></label><div class="grid2"><input type="time" data-time="${i}" value="${esc(t[0]||'08:00')}"><input data-title="${i}" value="${esc(t[1]||'') }" placeholder="সময়/সেশনের নাম"></div><textarea data-detail="${i}" rows="2" placeholder="কী পড়বেন?">${esc(t[2]||'')}</textarea><button class="small" data-remove-task="${i}">এই সেশন বাদ দিন</button></div>`).join('')}</div><button class="go" id="saveRoutine">রুটিন সংরক্ষণ</button><button id="addRoutine">＋ নতুন পড়ার সেশন</button><div class="card"><b>আজকের অগ্রগতি</b><p>${bn(S.routine.done.length)} / ${bn(tasks.length)}টি সেশন সম্পন্ন</p><div class="bar"><i style="width:${tasks.length?Math.round(S.routine.done.length/tasks.length*100):0}%"></i></div></div><button id="home">হোমে ফিরুন</button>`;
+ app.querySelectorAll('[data-task]').forEach(el=>el.onchange=()=>{const i=Number(el.dataset.task);S.routine.done=el.checked?[...new Set([...S.routine.done,i])]:S.routine.done.filter(x=>x!==i);save();routinePage()});
+ document.getElementById('saveRoutine').onclick=()=>{S.routineTasks=tasks.map((t,i)=>[app.querySelector(`[data-time="${i}"]`).value,app.querySelector(`[data-title="${i}"]`).value.trim(),app.querySelector(`[data-detail="${i}"]`).value.trim()]);save();alert('আপনার পড়ার রুটিন সংরক্ষিত হয়েছে।');routinePage()};
+ document.getElementById('addRoutine').onclick=()=>{S.routineTasks=tasks.map((t,i)=>[app.querySelector(`[data-time="${i}"]`).value,app.querySelector(`[data-title="${i}"]`).value.trim(),app.querySelector(`[data-detail="${i}"]`).value.trim()]);S.routineTasks.push(['20:00','নতুন সেশন','']);save();routinePage()};
+ app.querySelectorAll('[data-remove-task]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.removeTask);if(confirm('এই পড়ার সেশনটি বাদ দেবেন?')){S.routineTasks=tasks.filter((_,j)=>j!==i);S.routine.done=[];save();routinePage()}});
+ document.getElementById('home').onclick=home;
+}
+function leaderboardPage(){
+ const best=S.history.length?S.history.reduce((a,b)=>(Number(b.percent||0)>Number(a.percent||0)?b:a)):null;
+ const rows=[...(best?[{name:S.profileName||'আমি',percent:best.percent||0,score:`${best.score}/${best.total}`,date:best.date,kind:'নিজের সেরা'}]:[]),...S.friendScores].sort((a,b)=>Number(b.percent)-Number(a.percent));
+ app.innerHTML=`<h1>🏆 মেধাতালিকা ও বন্ধু চ্যালেঞ্জ</h1><p>নিজের সেরা ফলাফল ও বন্ধুদের স্কোর পাশাপাশি রাখুন। এই তালিকা বর্তমানে এই ডিভাইসে সংরক্ষিত—সবার জন্য লাইভ অনলাইন র‍্যাঙ্কিং নয়।</p><div class="card"><label>তোমার নাম</label><input id="myName" maxlength="30" value="${esc(S.profileName)}" placeholder="তোমার নাম"><button class="go" id="saveName">নাম সংরক্ষণ</button></div><h2>🏅 স্থানীয় মেধাতালিকা</h2>${rows.length?rows.map((r,i)=>`<div class="card"><b>${bn(i+1)}. ${esc(r.name)}</b><span class="tag">${bn(r.percent)}%</span><p>${esc(r.score||'—')} · ${esc(r.date||'')} ${r.kind?'· '+esc(r.kind):''}</p></div>`).join(''):'<p>এখনো কোনো ফলাফল নেই। আগে একটি মডেল টেস্ট দিন।</p>'}<div class="card"><h2>বন্ধুর স্কোর যোগ করুন</h2><input id="friendName" placeholder="বন্ধুর নাম"><input id="friendScore" type="number" min="0" max="100" placeholder="সঠিকতার হার (%)"><input id="friendNote" placeholder="পরীক্ষা / তারিখ (ঐচ্ছিক)"><button class="go" id="addFriend">মেধাতালিকায় যোগ করুন</button><p class="hint">বন্ধু তার স্কোর জানালে এখানে হাতে যোগ করুন।</p></div><div class="card"><h2>বন্ধুকে চ্যালেঞ্জ পাঠান</h2><p>একই প্রশ্নসেট পেতে নিচের কোড পাঠান। বন্ধু অ্যাপে কোড দিয়ে কুইজ শুরু করতে পারবে।</p><input id="challengeCode" inputmode="numeric" value="${S.lastResult?.code||Math.floor(1000+Math.random()*9000)}"><button id="shareChallenge">চ্যালেঞ্জ মেসেজ শেয়ার / কপি</button><div class="hint">বন্ধুর পাঠানো কোড এখানে লিখে কুইজও শুরু করতে পারবেন।</div><button class="go" id="joinChallenge">বন্ধুর কোড দিয়ে কুইজ শুরু</button></div><button id="home">হোমে ফিরুন</button>`;
+ document.getElementById('saveName').onclick=()=>{S.profileName=document.getElementById('myName').value.trim()||'আমি';save();leaderboardPage()};
+ document.getElementById('addFriend').onclick=()=>{const name=document.getElementById('friendName').value.trim(),percent=Number(document.getElementById('friendScore').value),note=document.getElementById('friendNote').value.trim();if(!name||!Number.isFinite(percent)||percent<0||percent>100){alert('বন্ধুর নাম ও ০–১০০ এর মধ্যে সঠিকতার হার দিন।');return}S.friendScores.push({name,percent,score:note||'বন্ধুর দেওয়া স্কোর',date:today(),kind:'বন্ধুর স্কোর'});save();leaderboardPage()};
+ document.getElementById('joinChallenge').onclick=()=>{const c=Number(document.getElementById('challengeCode').value);if(Number.isInteger(c)&&c>0)start('challenge',null,c);else alert('সঠিক সংখ্যার চ্যালেঞ্জ কোড দিন।')};
+ document.getElementById('shareChallenge').onclick=async()=>{const code=document.getElementById('challengeCode').value.trim();if(!/^\d{1,9}$/.test(code)){alert('সঠিক সংখ্যার কোড দিন।');return}const msg=`চাকরি প্রস্তুতি অ্যাপে আমার সঙ্গে কুইজ চ্যালেঞ্জে অংশ নাও! একই প্রশ্নসেটের কোড: ${code}। অ্যাপে “চ্যালেঞ্জ কোড” দিয়ে শুরু করো।`;try{if(navigator.share)await navigator.share({text:msg});else if(navigator.clipboard){await navigator.clipboard.writeText(msg);alert('চ্যালেঞ্জ মেসেজ কপি হয়েছে।')}else prompt('মেসেজ কপি করুন',msg)}catch(e){if(e.name!=='AbortError')prompt('মেসেজ কপি করুন',msg)}};
+ document.getElementById('home').onclick=home;
+}
+function reminderPage(){
+ const r=S.reminder;
+ app.innerHTML=`<h1>🔔 পড়ার রিমাইন্ডার</h1><p>নির্দিষ্ট সময়ে পড়ার কথা মনে করিয়ে দেবে। নোটিফিকেশন অনুমতি দিতে হবে।</p><div class="card"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="remEnabled" style="width:auto" ${r.enabled?'checked':''}> প্রতিদিনের রিমাইন্ডার চালু</label><label>রিমাইন্ডারের সময়</label><input type="time" id="remTime" value="${esc(r.time||'20:00')}"><label>বার্তা</label><textarea id="remMessage" rows="3">${esc(r.message||'আজকের পড়া ও ১০টি প্রশ্ন সম্পন্ন করুন।')}</textarea><button class="go" id="saveReminder">রিমাইন্ডার সংরক্ষণ ও অনুমতি দিন</button><p id="remStatus" class="hint"></p><p>অ্যাপ বন্ধ থাকলেও অ্যালার্ম পেতে ফোনের ক্যালেন্ডারে যোগ করুন:</p><button id="gcal">Google ক্যালেন্ডারে যোগ করুন</button><button id="ics">ক্যালেন্ডার ফাইল নামান</button></div><button id="home">হোমে ফিরুন</button>`;
+  document.getElementById('saveReminder').onclick=async()=>{const on=document.getElementById('remEnabled').checked;S.reminder={enabled:on,time:document.getElementById('remTime').value||'20:00',message:document.getElementById('remMessage').value.trim()||'আজকের পড়া সম্পন্ন করুন।',lastSent:''};save();const st=document.getElementById('remStatus'),r=S.reminder,[h,m]=r.time.split(':').map(Number);st.textContent='সংরক্ষিত হচ্ছে…';let msg=on?'রিমাইন্ডার চালু হয়েছে। অ্যাপ খোলা থাকলে সময়মতো মনে করিয়ে দেবে।':'রিমাইন্ডার বন্ধ করা হয়েছে।';try{const LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;if(LN){try{await LN.cancel({notifications:[{id:1001}]})}catch(e){}if(on){const p=await LN.requestPermissions();if(p.display==='granted'){await LN.schedule({notifications:[{id:1001,title:'পড়ার সময়',body:r.message,schedule:{on:{hour:h,minute:m},allowWhileIdle:true}}]});msg='রিমাইন্ডার চালু হয়েছে। অ্যাপ বন্ধ থাকলেও নোটিফিকেশন আসবে।'}}}else if(on&&'Notification'in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}st.textContent=msg};
+  const calInfo=()=>{const t=document.getElementById('remTime').value||'20:00',d=today().replace(/-/g,''),a=d+'T'+t.replace(':','')+'00';return{a,text:document.getElementById('remMessage').value.trim()||'পড়ার সময়'}};
+  document.getElementById('gcal').onclick=()=>{const c=calInfo();window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.text)+'&dates='+c.a+'/'+c.a+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY'),'_blank')};
+  document.getElementById('ics').onclick=()=>{const c=calInfo(),ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//chakri//reminder//BN','BEGIN:VEVENT','UID:chakri-reminder@local','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+c.a,'DURATION:PT30M','RRULE:FREQ=DAILY','SUMMARY:'+c.text.replace(/\n/g,' '),'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Reminder','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'),x=document.createElement('a');x.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));x.download='porar-reminder.ics';document.body.appendChild(x);x.click();x.remove()};
+ document.getElementById('home').onclick=home;
+}
+function checkReminder(){const r=S.reminder;if(!r||!r.enabled)return;const d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),key=today()+' '+r.time;if(hm<r.time||r.lastSent===key)return;r.lastSent=key;save();const b=document.createElement('div');b.className='card';b.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;box-shadow:0 4px 20px #0006';b.innerHTML='<b>🔔 পড়ার সময়</b><p>'+esc(r.message)+'</p><button>ঠিক আছে</button>';b.querySelector('button').onclick=()=>b.remove();document.body.appendChild(b);try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}try{if('Notification'in window&&Notification.permission==='granted')new Notification('পড়ার সময়',{body:r.message})}catch(e){}}
+setInterval(checkReminder,15000);
+function affairsPage(){liveNewsPage()}
+
+function printText(title,body){const w=window.open('','_blank');if(!w){alert('পপ-আপ অনুমতি দিন।');return}w.document.write('<meta charset="utf-8"><title>'+esc(title)+'</title><h1>'+esc(title)+'</h1><pre style="white-space:pre-wrap;font:16px/1.8 sans-serif">'+esc(body)+'</pre>');w.document.close();w.print()}
+let typingStarted=0,typingTick=null;
+function typingPage(){
+ const passages={bn:'বাংলাদেশ একটি স্বাধীন ও সার্বভৌম রাষ্ট্র। নিয়মিত অনুশীলন দক্ষতা বাড়ায়।',en:'Practice makes a person more confident and accurate. Read carefully and type every word.'};
+ app.innerHTML=`<h1>⌨️ বাংলা ও ইংরেজি টাইপিং</h1><p>অনুশীলনের ভাষা বেছে নিন, লেখা টাইপ করুন, তারপর ফলাফল দেখুন।</p><div class="grid2"><button id="bnMode">বাংলা টাইপিং</button><button id="enMode">English Typing</button></div><div id="typingArea"></div><button id="home">ফিরে যান</button>`;
+ function setup(lang){clearInterval(typingTick);const text=passages[lang];app.querySelector('#typingArea').innerHTML=`<div class="card"><p>${text}</p><textarea id="typed" placeholder="এখানে টাইপ করুন..." rows="5"></textarea><p id="typingClock">সময়: ০ সেকেন্ড</p><button class="go" id="typingResult">ফলাফল দেখুন</button></div>`;typingStarted=Date.now();typingTick=setInterval(()=>{const e=document.getElementById('typingClock');if(e)e.textContent='সময়: '+bn(Math.floor((Date.now()-typingStarted)/1000))+' সেকেন্ড'},500);document.getElementById('typingResult').onclick=()=>{clearInterval(typingTick);const typed=document.getElementById('typed').value.trim(),elapsed=Math.max(1,(Date.now()-typingStarted)/60000),words=typed?typed.split(/\s+/).length:0,wpm=Math.round(words/elapsed),a=[...typed],b=[...text],matches=a.filter((c,i)=>c===b[i]).length,accuracy=a.length?Math.round(matches/Math.max(a.length,b.length)*100):0;S.typingBest[lang]=Math.max(S.typingBest[lang]||0,wpm);save();document.getElementById('typingArea').innerHTML=`<div class="card"><h2>${bn(wpm)} শব্দ/মিনিট</h2><p>আনুমানিক নির্ভুলতা: ${bn(accuracy)}% · সেরা গতি: ${bn(S.typingBest[lang])} WPM</p><button id="retry">আবার চেষ্টা</button></div>`;document.getElementById('retry').onclick=()=>setup(lang)}}
+ document.getElementById('bnMode').onclick=()=>setup('bn');document.getElementById('enMode').onclick=()=>setup('en');document.getElementById('home').onclick=()=>{clearInterval(typingTick);home()};
+}
+
+/* AdMob: শুধু Capacitor দিয়ে বানানো Android অ্যাপে চলে, ব্রাউজারে কিছু হয় না। */
+const ADS={testing:true,banner:'ca-app-pub-3940256099942544/6300978111',interstitial:'ca-app-pub-3940256099942544/1033173712'}; // Google-এর টেস্ট আইডি
+const AdMob=window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?window.Capacitor.Plugins.AdMob:null;
+if(AdMob){
+  const EVERY_Q=50,EVERY_HOME=5; // অ্যাডের ঘনত্ব এখান থেকে বদলান
+  let ready=false,loaded=false,pending=false,homes=0,steps=0;
+  const run=f=>Promise.resolve().then(f).catch(e=>console.warn('AdMob',e));
+  const exam=()=>R&&['model','bcs','bank','challenge'].includes(R.mode);
+  const banner=()=>ready&&run(()=>AdMob.showBanner({adId:ADS.banner,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',isTesting:ADS.testing}));
+  const load=()=>run(async()=>{loaded=false;await AdMob.prepareInterstitial({adId:ADS.interstitial,isTesting:ADS.testing});loaded=true});
+  const interstitial=()=>{if(!ready)return;if(!loaded){load();return}loaded=false;pending=false;run(()=>AdMob.showInterstitial()).then(load)};
+  const _home=home,_start=start,_finish=finish,_next=moveNext;
+  home=function(){_home();banner();if(++homes%EVERY_HOME===0||pending)interstitial()};
+  start=function(...a){_start(...a);if(ready){if(exam())run(()=>AdMob.hideBanner());else banner()}}; // পরীক্ষার সময় অ্যাড নেই
+  moveNext=function(){_next();if(R&&!exam()&&++steps%EVERY_Q===0)interstitial()};
+  finish=function(){if(!R)return;_finish();pending=true;banner()};
+  document.body.style.paddingBottom='90px';
+  run(async()=>{await AdMob.initialize();try{const c=await AdMob.requestConsentInfo();if(c.isConsentFormAvailable&&c.status==='REQUIRED')await AdMob.showConsentForm()}catch(e){console.warn('AdMob consent',e)}ready=true;banner();load()});
+}
+
+/* অ্যাডমিন: বিষয়ভিত্তিক প্রশ্ন সংখ্যা */
+const _adminPanel=adminPanel;
+adminPanel=function(){_adminPanel();const off=new Set(S.disabledQuestions),c={};Q.forEach((q,i)=>{if(!off.has(i))c[q[0]]=(c[q[0]]||0)+1});
+ app.insertAdjacentHTML('afterbegin',`<div class="card"><b>বিষয় অনুযায়ী প্রশ্ন (মোট ${bn(Object.values(c).reduce((a,b)=>a+b,0))})</b>${Object.entries(c).map(([k,v])=>`<p>${esc(k)}: ${bn(v)}টি</p>`).join('')}</div>`)};
+
+
+
+/* প্রশ্ন ডাটাবেইজ (IndexedDB) */
+const QUESTIONS_URL='questions.json'; // অনলাইনে রাখলে এখানে পুরো লিংক দিন
+const idb=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open('chakriDB',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('kv',mode),r=fn(t.objectStore('kv'));t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=t.onabort=()=>no(t.error)}});
+const valid=d=>d&&Array.isArray(d.questions)&&d.questions.length&&d.questions.every(q=>Array.isArray(q)&&q.length>=7&&typeof q[0]==='string');
+const store=d=>idb('readwrite',s=>s.put(d,'questions'));
+let DB=null;
+function useData(d,quiet){DB=d;S.disabledQuestions=[...new Set([...S.disabledQuestions,...(d.off||[])])];Q.length=0;for(const q of d.questions)Q.push(q);Q.push(...S.customQuestions);if(!quiet)home()}
+function pickFile(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!valid(d))throw 0;try{await store(d)}catch(e){alert('ডাটাবেইজে সেভ করা যায়নি; এবারের জন্য চালু হলো।')}useData(d)}catch(e){alert('সঠিক questions.json ফাইল বেছে নিন।')}};i.click()}
+async function download(){const r=await fetch(QUESTIONS_URL,{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();if(!valid(d))throw 0;try{await store(d)}catch(e){}return d}
+async function loadQuestions(){app.innerHTML='<p>প্রশ্ন লোড হচ্ছে…</p>';let d;try{d=await idb('readonly',s=>s.get('questions'))}catch(e){}
+ if(!valid(d))try{d=await download()}catch(e){d=null}
+ if(d){useData(d);syncNew().then(n=>{if(n&&!R)home()}).catch(()=>{});return}
+ app.innerHTML='<h1>চাকরি প্রস্তুতি</h1><div class="card"><p>প্রথমবার প্রশ্ন যোগ করতে ইন্টারনেট চালু করে আবার চেষ্টা করুন, অথবা questions.json ফাইলটি বেছে নিন।</p><button class="go" id="retry">আবার চেষ্টা করুন</button><button id="pick">ফাইল বেছে নিন</button></div>';
+ document.getElementById('retry').onclick=loadQuestions;document.getElementById('pick').onclick=pickFile}
+/* Firebase থেকে শুধু নতুন/বদলানো প্রশ্ন আনা */
+const FB={projectId:'chakri-prostuti-92c55',apiKey:'AIzaSyDbfPN5Hy1ONRe49_O1dT4mH08vyJ5wg-g'}; // firebaseConfig থেকে বসান
+let syncing=null;
+function syncNew(){return syncing||(syncing=doSync().finally(()=>syncing=null))}
+async function doSync(){if(!FB.projectId||!DB)return 0;const d=DB;d.ids=d.ids||{};d.off=d.off||[];let total=0;
+ for(;;){const r=await fetch('https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents:runQuery?key='+FB.apiKey,{method:'POST',body:JSON.stringify({structuredQuery:{from:[{collectionId:'questions'}],where:{fieldFilter:{field:{fieldPath:'updatedAt'},op:'GREATER_THAN',value:{timestampValue:d.last||'1970-01-01T00:00:00Z'}}},orderBy:[{field:{fieldPath:'updatedAt'}}],limit:500}})});if(!r.ok)throw Error(r.status);
+  const docs=(await r.json()).filter(x=>x.document).map(x=>x.document);
+  for(const doc of docs){const v=doc.fields,id=doc.name.split('/').pop(),q=['t','q','a','w1','w2','w3','e'].map(k=>v[k]?.stringValue||'');let i=v.idx?Number(v.idx.integerValue):d.ids[id];d.last=v.updatedAt.timestampValue;
+   if(v.deleted?.booleanValue){if(i!==undefined&&!d.off.includes(i))d.off.push(i);continue}
+   if(!q[0]||!q[1]||!q[2])continue;if(i!==undefined&&d.off.includes(i)){d.off=d.off.filter(x=>x!==i);S.disabledQuestions=S.disabledQuestions.filter(x=>x!==i);save()}if(i===undefined){i=d.ids[id]=d.questions.length}d.questions[i]=q;total++}
+  if(docs.length){try{await store(d)}catch(e){}useData(d,true)}
+  if(docs.length<500)return total}}
+const _homeDb=home;home=function(){if(!Q.length)return loadQuestions();_homeDb();app.insertAdjacentHTML('beforeend','<button id="updQ">🔄 নতুন প্রশ্ন আনুন</button>');document.getElementById('updQ').onclick=async()=>{if(!FB.projectId){alert('Firebase এখনো যুক্ত হয়নি।');return}try{const n=await syncNew();home();alert(n?bn(n)+'টি নতুন/বদলানো প্রশ্ন এসেছে।':'নতুন কোনো প্রশ্ন নেই।')}catch(e){alert('আপডেট করা যায়নি। ইন্টারনেট সংযোগ দেখুন।')}}};
+loadQuestions();
+</script></main>
+
+</body></html>
