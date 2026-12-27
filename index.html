@@ -413,7 +413,7 @@ async function doSync(){if(!FB.projectId||!DB)return 0;const d=DB;d.ids=d.ids||{
    if(!q[0]||!q[1]||!q[2])continue;if(i!==undefined&&d.off.includes(i)){d.off=d.off.filter(x=>x!==i);S.disabledQuestions=S.disabledQuestions.filter(x=>x!==i);save()}if(i===undefined){i=d.ids[id]=d.questions.length}d.questions[i]=q;total++}
   if(docs.length){try{await store(d)}catch(e){}useData(d,true)}
   if(docs.length<500)return total}}
-const _homeDb=home;home=function(){if(!Q.length)return loadQuestions();_homeDb();app.insertAdjacentHTML('beforeend','<button id="updQ">🔄 নতুন প্রশ্ন আনুন</button>');document.getElementById('updQ').onclick=async()=>{if(!FB.projectId){alert('Firebase এখনো যুক্ত হয়নি।');return}try{const n=await syncNew();home();alert(n?bn(n)+'টি নতুন/বদলানো প্রশ্ন এসেছে।':'নতুন কোনো প্রশ্ন নেই।')}catch(e){alert('আপডেট করা যায়নি। ইন্টারনেট সংযোগ দেখুন।')}}};
+const _homeDb=home;home=function(){if(!Q.length)return loadQuestions();_homeDb();app.insertAdjacentHTML('beforeend','<button id="updQ">🔄 নতুন প্রশ্ন আনুন</button><button id="adminOpen">🛠️ অ্যাডমিন</button>');document.getElementById('adminOpen').onclick=()=>{location.href='admin.html'};document.getElementById('updQ').onclick=async()=>{if(!FB.projectId){alert('Firebase এখনো যুক্ত হয়নি।');return}try{const n=await syncNew();home();alert(n?bn(n)+'টি নতুন/বদলানো প্রশ্ন এসেছে।':'নতুন কোনো প্রশ্ন নেই।')}catch(e){alert('আপডেট করা যায়নি। ইন্টারনেট সংযোগ দেখুন।')}}};
 loadQuestions();
 </script></main>
 
