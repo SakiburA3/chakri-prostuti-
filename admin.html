@@ -36,7 +36,7 @@ $('out').onclick=()=>auth.signOut();$('cancel').onclick=clear;
 auth.onAuthStateChanged(u=>{$('login').hidden=!!u;$('panel').hidden=!u;if(u)run(async()=>{await list();say('')})});
 $('save').onclick=()=>run(async()=>{const r=K.map(k=>$(k).value);if(!check(r))throw Error('সব ঘর পূরণ করুন, চারটি উত্তর আলাদা হতে হবে।');const ref=edit?col.doc(edit):col.doc();await ref.set(withIdx(ref.id,data(r)));clear();await list();say('সংরক্ষিত হয়েছে।')});
 async function find(){const t=$('term').value.trim().toLowerCase();if(t.length<2)throw Error('অন্তত ২টি অক্ষর লিখুন।');
- if(!base){const r=await fetch('questions.json');if(!r.ok)throw Error('questions.json পাওয়া যায়নি।');base=(await r.json()).questions}
+ if(!base){const r=await fetch('https://sakibura3.github.io/chakri-prostuti-/questions.json');if(!r.ok)throw Error('questions.json পাওয়া যায়নি।');base=(await r.json()).questions}
  $('found').textContent='';let n=0;for(let i=0;i<base.length&&n<30;i++){const q=base[i];if(!(q[1]+' '+q[2]).toLowerCase().includes(t))continue;n++;
   const d=document.createElement('div');d.className='c';const p=document.createElement('p');p.textContent=q[0]+' — '+q[1]+' ('+q[2]+')';d.append(p);
   const current=async()=>{const x=await col.doc('base_'+i).get();return x.exists?K.map(k=>x.data()[k]):q};

@@ -388,7 +388,7 @@ adminPanel=function(){_adminPanel();const off=new Set(S.disabledQuestions),c={};
 
 
 /* প্রশ্ন ডাটাবেইজ (IndexedDB) */
-const QUESTIONS_URL='questions.json'; // অনলাইনে রাখলে এখানে পুরো লিংক দিন
+const QUESTIONS_URL='https://sakibura3.github.io/chakri-prostuti-/questions.json'; // অনলাইনে রাখলে এখানে পুরো লিংক দিন
 const idb=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open('chakriDB',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>no(o.error);o.onsuccess=()=>{const t=o.result.transaction('kv',mode),r=fn(t.objectStore('kv'));t.oncomplete=()=>{o.result.close();ok(r.result)};t.onerror=t.onabort=()=>no(t.error)}});
 const valid=d=>d&&Array.isArray(d.questions)&&d.questions.length&&d.questions.every(q=>Array.isArray(q)&&q.length>=7&&typeof q[0]==='string');
 const store=d=>idb('readwrite',s=>s.put(d,'questions'));
